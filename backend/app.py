@@ -747,6 +747,7 @@ def bulk_delete_users():
     return redirect(url_for("admin_dashboard"))
 
 
+create_tables()
+
 if __name__ == "__main__":
-    create_tables()
-app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
