@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Eligibility Checker | CIVICFLOW</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172554;
+        }
+
+        header {
+            background: #101d3a;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            letter-spacing: 1px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #142b55, #2563a8);
+            color: white;
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px #0000000d;
+        }
+
+        .form-card h2 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #60a5fa;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            display: none;
+            margin-top: 22px;
+            padding: 18px;
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            border-radius: 7px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CIVICFLOW</h2>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>AI Eligibility Checker</h1>
+    <p>Explore initial eligibility guidance for government schemes and welfare services.</p>
+</section>
+
+<div class="container">
+    <div class="form-card">
+
+        <h2>Check Your Eligibility</h2>
+        <p class="subtitle">Enter your basic details to get started.</p>
+
+        <form id="eligibilityForm">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="age" min="1" max="120" placeholder="Enter your age" required>
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+                <select id="state" required>
+                    <option value="">Select your state</option>
+                    <option>Bihar</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>West Bengal</option>
+                    <option>Delhi</option>
+                    <option>Maharashtra</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Annual Family Income</label>
+                <select id="income" required>
+                    <option value="">Select income range</option>
+                    <option>Below ₹1 Lakh</option>
+                    <option>₹1 Lakh - ₹2.5 Lakh</option>
+                    <option>₹2.5 Lakh - ₹5 Lakh</option>
+                    <option>₹5 Lakh - ₹8 Lakh</option>
+                    <option>Above ₹8 Lakh</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option>General</option>
+                    <option>OBC</option>
+                    <option>SC</option>
+                    <option>ST</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Scheme Type</label>
+                <select id="scheme" required>
+                    <option value="">Select scheme type</option>
+                    <option>Education & Scholarship</option>
+                    <option>Women Welfare</option>
+                    <option>Employment</option>
+                    <option>Housing</option>
+                    <option>Health & Medical</option>
+                    <option>Agriculture</option>
+                </select>
+            </div>
+
+            <button type="submit">Check Eligibility</button>
+
+        </form>
+
+        <div id="result"></div>
+
+        <p class="notice">
+            Privacy notice: This demo uses your entered details only in your browser
+            and does not submit them to a government department. Do not enter sensitive
+            identity information. Results are preliminary guidance, not an official
+            eligibility decision.
+        </p>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 CIVICFLOW | Independent Citizen Assistance Platform
+</footer>
+
+<script>
+    document.getElementById("eligibilityForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const age = Number(document.getElementById("age").value);
+        const scheme = document.getElementById("scheme").value;
+
+        const result = document.getElementById("result");
+
+        result.style.display = "block";
+        result.innerHTML =
+            "<h3>Initial Guidance</h3>" +
+            "<p>Hello " + escapeText(name) + "!</p>" +
+            "<p>You selected: <strong>" + escapeText(scheme) + "</strong></p>" +
+            "<p>Your age: " + age + " years</p>" +
+            "<p>To determine eligibility, the exact scheme rules and official criteria must be checked.</p>" +
+            "<p>Please verify the requirements on the relevant official government portal.</p>";
+    });
+
+    function escapeText(value) {
+        return value.replace(/[&<>"']/g, function(character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[character];
+        });
+    }
+</script>
+
+</body>
+</html>

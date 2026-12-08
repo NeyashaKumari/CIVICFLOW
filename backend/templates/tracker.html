@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Tracker | CIVICFLOW</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1b2940;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            padding: 45px 7%;
+            background: linear-gradient(120deg, #173d70, #2877c7);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #e4edfa;
+            line-height: 1.6;
+        }
+
+        .container {
+            padding: 35px 7%;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e4eaf2;
+        }
+
+        .stat-card h2 {
+            color: #1767b5;
+            font-size: 28px;
+            margin-top: 10px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e4eaf2;
+            margin-bottom: 25px;
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+            color: #173d70;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d7e0ec;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        button {
+            background: #1767b5;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        button:hover {
+            background: #104d8b;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f5f8fc;
+            color: #52647c;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .pending {
+            background: #fff1d6;
+            color: #9a6500;
+        }
+
+        .approved {
+            background: #ddf7e8;
+            color: #187443;
+        }
+
+        .rejected {
+            background: #ffe3e3;
+            color: #b52b2b;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #75849a;
+        }
+
+        .note {
+            color: #65748a;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CIVICFLOW</h2>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Application Tracker</h1>
+    <p>Keep track of your saved application details and their current progress.</p>
+</section>
+
+<main class="container">
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Applications</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2 id="pendingCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Approved</p>
+            <h2 id="approvedCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Rejected</p>
+            <h2 id="rejectedCount">0</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Add Application Details</h2>
+
+        <form id="applicationForm">
+            <div class="form-grid">
+                <div>
+                    <label>Application ID</label>
+                    <input type="text" id="appId" placeholder="Enter application ID" required>
+                </div>
+
+                <div>
+                    <label>Service / Scheme Name</label>
+                    <input type="text" id="serviceName" placeholder="Enter service name" required>
+                </div>
+
+                <div>
+                    <label>Application Date</label>
+                    <input type="date" id="appDate" required>
+                </div>
+
+                <div>
+                    <label>Current Status</label>
+                    <select id="appStatus">
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit">Add Application</button>
+        </form>
+
+        <p class="note">
+            Demo version: entries are saved in this browser only.
+            This tracker is not connected to government application databases.
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>Application History</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Service Name</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applicationList">
+                    <tr>
+                        <td colspan="5" class="empty">No applications added yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    let applications = [];
+
+    try {
+        applications = JSON.parse(localStorage.getItem("civicflowApplications") || "[]");
+        if (!Array.isArray(applications)) applications = [];
+    } catch (error) {
+        applications = [];
+    }
+
+    function saveApplications() {
+        localStorage.setItem("civicflowApplications", JSON.stringify(applications));
+    }
+
+    function updateDashboard() {
+        document.getElementById("totalCount").textContent = applications.length;
+
+        document.getElementById("pendingCount").textContent =
+            applications.filter(app => app.status === "Pending").length;
+
+        document.getElementById("approvedCount").textContent =
+            applications.filter(app => app.status === "Approved").length;
+
+        document.getElementById("rejectedCount").textContent =
+            applications.filter(app => app.status === "Rejected").length;
+
+        renderApplications();
+    }
+
+    function renderApplications() {
+        const list = document.getElementById("applicationList");
+        list.innerHTML = "";
+
+        if (applications.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 5;
+            cell.className = "empty";
+            cell.textContent = "No applications added yet.";
+            row.appendChild(cell);
+            list.appendChild(row);
+            return;
+        }
+
+        applications.forEach((app, index) => {
+            const row = document.createElement("tr");
+
+            [app.id, app.service, app.date].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const statusCell = document.createElement("td");
+            const statusBadge = document.createElement("span");
+            statusBadge.className = "status " + app.status.toLowerCase();
+            statusBadge.textContent = app.status;
+            statusCell.appendChild(statusBadge);
+            row.appendChild(statusCell);
+
+            const actionCell = document.createElement("td");
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.style.marginTop = "0";
+            deleteButton.style.padding = "7px 12px";
+            deleteButton.style.background = "#c43b3b";
+            deleteButton.addEventListener("click", () => {
+                applications.splice(index, 1);
+                saveApplications();
+                updateDashboard();
+            });
+            actionCell.appendChild(deleteButton);
+            row.appendChild(actionCell);
+
+            list.appendChild(row);
+        });
+    }
+
+    document.getElementById("applicationForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const app = {
+            id: document.getElementById("appId").value.trim(),
+            service: document.getElementById("serviceName").value.trim(),
+            date: document.getElementById("appDate").value,
+            status: document.getElementById("appStatus").value
+        };
+
+        if (applications.some(item => item.id.toLowerCase() === app.id.toLowerCase())) {
+            alert("This Application ID already exists.");
+            return;
+        }
+
+        applications.push(app);
+        saveApplications();
+        updateDashboard();
+        this.reset();
+
+        alert("Application details added successfully!");
+    });
+
+    updateDashboard();
+</script>
+
+</body>
+</html>

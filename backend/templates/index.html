@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIVICFLOW | Digital Citizen Platform</title>
+    <meta name="description" content="CIVICFLOW - Your gateway to smarter citizen services.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#123c70">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="/" class="logo">
+        <span class="logo-icon">C</span>
+        CIVIC<span>FLOW</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#schemes">Schemes</a>
+        <a href="#about">About</a>
+    </nav>
+
+   
+<div class="nav-actions">
+    {% if session.get('user_id') %}
+        <span>Welcome, {{ session.get('user_name') }}!</span>
+        <a href="/dashboard" class="login-btn">Dashboard</a>
+        <a href="/logout" class="signup-btn">Logout</a>
+    {% else %}
+        <a href="/login" class="login-btn">Login</a>
+        <a href="/register" class="signup-btn">Register</a>
+    {% endif %}
+</div>
+
+</header>
+
+<!-- HERO SECTION -->
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <p class="creator-name">
+    FOUNDED & DESIGNED BY
+    <strong>NEYASHA SINGH</strong>
+</p>
+
+        <div class="hero-badge">
+            <span class="status-dot"></span>
+            DIGITAL SERVICES FOR EVERY CITIZEN
+        </div>
+
+        <h1>
+            Your Gateway to
+            <span>Smarter Public Services.</span>
+        </h1>
+
+        <p>
+            Access government services, discover welfare schemes,
+            manage documents and get intelligent assistance
+            — all from one platform.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#services" class="primary-btn">
+                Explore Services →
+            </a>
+
+            <a href="#about" class="secondary-btn">
+                Discover CIVICFLOW
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h3>12+</h3>
+                <p>Smart Modules</p>
+            </div>
+            <div>
+                <h3>AI</h3>
+                <p>Powered Assistance</p>
+            </div>
+            <div>
+                <h3>24/7</h3>
+                <p>Digital Access</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-card">
+            <div class="visual-header">
+                <div>
+                    <small>WELCOME TO</small>
+                    <h2>CIVICFLOW</h2>
+                </div>
+                <span class="visual-icon">✦</span>
+            </div>
+
+            <div class="visual-circle">CF</div>
+
+            <h3>One Platform.</h3>
+            <h3 class="blue-text">Every Citizen.</h3>
+
+            <p>Your digital companion for smarter public services.</p>
+
+            <div class="visual-footer">
+                <span>✦ Smart Services</span>
+                <span>AI Powered</span>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+    <div class="search-box">
+        <span>⌕</span>
+        <input
+            type="text"
+            id="serviceSearch"
+            placeholder="Search government services, schemes and assistance..."
+        >
+        <button onclick="searchServices()">Search</button>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services-section" id="services">
+
+    <div class="section-heading">
+        <span class="section-tag">OUR PLATFORM</span>
+        <h2>Everything You Need, <span>In One Place.</span></h2>
+        <p>Explore intelligent digital services designed for citizens.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <article class="service-card">
+            <div class="service-icon">✦</div>
+            <h3>AI Citizen Assistant</h3>
+            <p>Get intelligent guidance for government services and citizen queries.</p>
+            <a href="{{ url_for('assistant') }}">Explore →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">⌕</div>
+            <h3>Scheme Finder</h3>
+            <p>Discover government schemes, scholarships and welfare programs.</p>
+            <a href="{{ url_for('schemes') }}">Explore →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">▤</div>
+            <h3>Document Assistant</h3>
+            <p>Understand documents, checklists and application requirements.</p>
+             <a href="{{ url_for('documents') }}">Explore →</a>
+       </article>
+
+        <article class="service-card">
+            <div class="service-icon">◷</div>
+            <h3>Application Tracker</h3>
+            <p>Organize and track your saved application progress.</p>
+            <a href="{{ url_for('tracker') }}">Explore →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">⚑</div>
+            <h3>Public Grievance</h3>
+            <p>Report local civic issues and manage complaint records.</p>
+            <a href="{{ url_for('grievance') }}">Explore →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">▦</div>
+            <h3>Service Directory</h3>
+            <p>Explore a categorized directory of public services.</p>
+            <a href="{{ url_for('services') }}">Explore →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">✓</div>
+            <h3>Eligibility Checker</h3>
+            <p>Check basic eligibility against published scheme criteria.</p>
+           <a href="{{ url_for('eligibility') }}">Explore →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">♫</div>
+            <h3>Voice Assistant</h3>
+            <p>Interact with the platform through voice-based assistance.</p>
+           <a href="{{ url_for('voice') }}">Explore →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">♧</div>
+            <h3>Smart Notifications</h3>
+            <p>Stay informed about reminders and saved application updates.</p>
+            <a href="{{ url_for('notifications') }}">Explore →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">♙</div>
+            <h3>Citizen Profile</h3>
+            <p>Manage your account, saved schemes and personal preferences.</p>
+            <a href="{{ url_for('profile') }}">Explore →</a>
+        </article>
+
+        <article class="service-card">
+    <div class="service-icon">⚙</div>
+    <h3>Admin Dashboard</h3>
+    <p>Manage users, grievances, analytics and platform notifications securely.</p>
+
+    <a href="{{ url_for('admin_dashboard') }}">
+        Open Admin Dashboard →
+    </a>
+</article>
+
+        <article class="service-card">
+            <div class="service-icon">▥</div>
+            <h3>Smart Analytics</h3>
+            <p>Understand platform activity and civic issue trends.</p>
+            <a href="{{ url_for('analytics') }}">Explore →</a>
+        </article>
+
+    </div>
+
+    <p id="noResults" class="no-results" hidden>No matching services found.</p>
+
+</section>
+
+<!-- SCHEMES SECTION -->
+<section class="schemes-section" id="schemes">
+
+    <div class="schemes-content">
+        <span class="section-tag">GOVERNMENT INFORMATION</span>
+        <h2>Discover Opportunities.<br><span>Access Better Services.</span></h2>
+
+        <p>
+            Find useful information about scholarships, welfare schemes,
+            education, employment and other public services.
+        </p>
+
+
+   <a href="/schemes" style="display: inline-block; position: relative; z-index: 9999; cursor: pointer;">
+    Explore Opportunities →
+</a>
+
+    </div>
+
+    <div class="scheme-box">
+        <div class="scheme-item">
+            <span>🎓</span>
+            <div>
+                <h3>Education & Scholarships</h3>
+                <p>Explore educational assistance information.</p>
+            </div>
+        </div>
+
+        <div class="scheme-item">
+            <span>👩</span>
+            <div>
+                <h3>Women Welfare</h3>
+                <p>Discover relevant welfare programs.</p>
+            </div>
+        </div>
+
+        <div class="scheme-item">
+            <span>🌾</span>
+            <div>
+                <h3>Agriculture</h3>
+                <p>Explore farmer support information.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+    <span class="section-tag">ABOUT CIVICFLOW</span>
+    <h2>Making Digital Services <span>More Accessible.</span></h2>
+    <p>
+        CIVICFLOW is an independent citizen assistance platform
+        designed to simplify access to public information,
+        service guidance and digital tools.
+    </p>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <a href="/" class="logo">
+        <span class="logo-icon">C</span>
+        CIVIC<span>FLOW</span>
+    </a>
+
+    <p>One Platform. Every Citizen. Smarter Services.</p>
+    <p class="copyright">© 2026 CIVICFLOW. Independent citizen assistance platform.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js")
+            .then(() => console.log("CIVICFLOW PWA Ready"))
+            .catch(error => console.log("PWA Error:", error));
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CIVICFLOW</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f6fc;
+            color: #24344d;
+        }
+
+        header {
+            background: #173b70;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .logout {
+            background: white;
+            color: #173b70;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .welcome h1 {
+            color: #173b70;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #2456a6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>CIVICFLOW</h2>
+        <a href="/logout" class="logout">Logout</a>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+           <h1>Welcome back, {{ session['user_name'] }}! 👋</h1>
+            <p>Your citizen dashboard is ready.</p>
+            <p>You are successfully logged in.</p>
+        </section>
+
+        <section class="grid">
+
+            <div class="card">
+                <h3>Government Schemes</h3>
+                <p>Explore useful government scheme information.</p>
+            </div>
+                <a href="{{ url_for('assistant') }}" class="card" style="text-decoration: none; color: inherit; display: block;">
+                <h3>AI Citizen Assistant</h3>
+                <p>Get AI-powered help with schemes, documents, eligibility and government services.</p>
+                <span class="explore-btn">Explore →</span>
+            </a>
+
+            <div class="card">
+                <h3>Document Assistant</h3>
+                <p>Get help understanding required documents.</p>
+            </div>
+
+            <div class="card">
+                <h3>Application Tracker</h3>
+                <p>Organize your saved application progress.</p>
+            </div>
+
+            <a href="{{ url_for('analytics') }}" class="card" style="text-decoration: none; color: inherit; display: block;">
+    <h3>Smart Analytics & Insights</h3>
+    <p>Explore your civic activity, complaint statistics and useful insights.</p>
+    <span class="explore-btn">Explore →</span>
+</a>
+
+            <div class="card">
+                <h3>Public Grievance</h3>
+                <p>Manage your civic complaint records.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 CIVICFLOW | One Platform. Every Citizen.
+    </footer>
+
+</body>
+</html>

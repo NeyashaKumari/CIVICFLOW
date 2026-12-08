@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multilingual Voice Assistant | CIVICFLOW</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #172554;
+        }
+
+        header {
+            background: #101d3a;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #142b55, #2563a8);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .assistant-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #0000000d;
+            text-align: center;
+        }
+
+        .assistant-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .mic-button {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: none;
+            background: #2563eb;
+            color: white;
+            font-size: 38px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px #2563eb40;
+        }
+
+        .mic-button:hover {
+            background: #1d4ed8;
+        }
+
+        .status {
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eff6ff;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.7;
+            display: none;
+        }
+
+        .result-box h3 {
+            margin-bottom: 10px;
+        }
+
+        .speak-button {
+            margin-top: 15px;
+            padding: 11px 18px;
+            background: #0f766e;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .notice {
+            margin-top: 22px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CIVICFLOW</h2>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Multilingual Voice Assistant</h1>
+    <p>Speak in your preferred language and explore citizen services with ease.</p>
+</section>
+
+<div class="container">
+
+    <div class="assistant-card">
+
+        <h2>How can I help you?</h2>
+        <p class="subtitle">Select your language and tap the microphone.</p>
+
+        <select id="language">
+            <option value="hi-IN">Hindi</option>
+            <option value="en-IN">English</option>
+        </select>
+
+        <br>
+
+        <button class="mic-button" id="micButton" type="button">
+            🎤
+        </button>
+
+        <p class="status" id="status">
+            Tap the microphone to start speaking.
+        </p>
+
+        <div class="result-box" id="resultBox">
+            <h3>Your Question</h3>
+            <p id="question"></p>
+
+            <h3 style="margin-top:15px;">CIVICFLOW Response</h3>
+            <p id="answer"></p>
+
+            <button class="speak-button" id="speakButton" type="button">
+                🔊 Listen to Response
+            </button>
+        </div>
+
+        <p class="notice">
+            Voice recognition and speech playback depend on browser support.
+            This is a demonstration assistant. Verify important government
+            information through official portals.
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 CIVICFLOW | Independent Citizen Assistance Platform
+</footer>
+
+<script>
+    const micButton = document.getElementById("micButton");
+    const statusText = document.getElementById("status");
+    const language = document.getElementById("language");
+    const resultBox = document.getElementById("resultBox");
+    const questionText = document.getElementById("question");
+    const answerText = document.getElementById("answer");
+    const speakButton = document.getElementById("speakButton");
+
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    let recognition;
+
+    if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        micButton.addEventListener("click", function() {
+            recognition.lang = language.value;
+            statusText.textContent = "Listening... Please speak now.";
+            recognition.start();
+        });
+
+        recognition.onresult = function(event) {
+            const question = event.results[0][0].transcript;
+
+            questionText.textContent = question;
+            statusText.textContent = "Your voice was recognized.";
+
+            showResponse(question);
+        };
+
+        recognition.onerror = function() {
+            statusText.textContent =
+                "Voice recognition failed. Please allow microphone access and try again.";
+        };
+
+        recognition.onend = function() {
+            if (statusText.textContent === "Listening... Please speak now.") {
+                statusText.textContent = "Tap the microphone to try again.";
+            }
+        };
+
+    } else {
+        micButton.disabled = true;
+        statusText.textContent =
+            "Voice recognition is not supported in this browser. Try a supported browser such as Chrome.";
+    }
+
+    function showResponse(question) {
+        const text = question.toLowerCase();
+        let answer = "";
+
+        if (text.includes("scheme") || text.includes("yojana")) {
+            answer = "I can guide you about government schemes. Please tell me your state and the type of scheme you need.";
+        } else if (text.includes("document") || text.includes("certificate")) {
+            answer = "Documents depend on the service. Common documents include identity proof, address proof and photographs. Which service do you need?";
+        } else if (text.includes("application") || text.includes("apply")) {
+            answer = "I can guide you through an application process. Please tell me the name of the government service.";
+        } else if (text.includes("eligibility") || text.includes("eligible")) {
+            answer = "Eligibility depends on the scheme rules. Please tell me the scheme name and your state.";
+        } else {
+            answer = "Welcome to CIVICFLOW. I can provide basic guidance about government schemes, documents, eligibility and applications. Please ask a specific question.";
+        }
+
+        answerText.textContent = answer;
+        resultBox.style.display = "block";
+    }
+
+    speakButton.addEventListener("click", function() {
+        if (!("speechSynthesis" in window)) {
+            statusText.textContent = "Speech playback is not supported in this browser.";
+            return;
+        }
+
+        const speech = new SpeechSynthesisUtterance(answerText.textContent);
+        speech.lang = language.value;
+
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(speech);
+    });
+</script>
+
+</body>
+</html>

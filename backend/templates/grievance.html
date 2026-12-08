@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Grievance System | CIVICFLOW</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1b2940;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            padding: 45px 7%;
+            background: linear-gradient(120deg, #173d70, #2877c7);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #e4edfa;
+            line-height: 1.6;
+        }
+
+        .container {
+            padding: 35px 7%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 13px;
+            border: 1px solid #e4eaf2;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(20, 50, 90, 0.04);
+        }
+
+        .panel h2 {
+            color: #173d70;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d7e0ec;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .full-width {
+            margin-top: 20px;
+        }
+
+        button {
+            background: #1767b5;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #104d8b;
+        }
+
+        .complaint-card {
+            border: 1px solid #e4eaf2;
+            border-radius: 9px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+
+        .complaint-card h3 {
+            color: #173d70;
+            margin-bottom: 10px;
+        }
+
+        .complaint-card p {
+            color: #65748a;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .reference {
+            color: #1767b5;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff1d6;
+            color: #9a6500;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .empty {
+            color: #75849a;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .notice {
+            background: #fff8e7;
+            border-left: 4px solid #e5a52d;
+            padding: 15px;
+            color: #74551b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+        }
+        select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    font-size: 15px;
+    background-color: #ffffff;
+    color: #1b2940;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+select option {
+    padding: 12px;
+    background: #ffffff;
+    color: #1b2940;
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CIVICFLOW</h2>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Public Grievance System</h1>
+    <p>Share your civic concerns and maintain a record of the complaints you submit.</p>
+</section>
+
+<main class="container">
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="notice">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<section class="panel">
+    <h2>Submit a Complaint</h2>
+
+    <form id="grievanceForm" method="POST" action="{{ url_for('grievance') }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Complaint Category</label>
+
+                <select id="category" name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Road & Infrastructure">Road & Infrastructure</option>
+                    <option value="Water Supply">Water Supply</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Sanitation & Waste">Sanitation & Waste</option>
+                    <option value="Public Health">Public Health</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Location / Area</label>
+                <input type="text" id="location" name="location"
+                       placeholder="Enter your area" required>
+            </div>
+
+        </div>
+
+        <div class="full-width">
+            <label>Complaint Title</label>
+            <input type="text" id="title" name="title"
+                   placeholder="Enter complaint title" required>
+        </div>
+
+        <div class="full-width">
+            <label>Complaint Description</label>
+            <textarea id="description" name="description"
+                      placeholder="Explain your issue in detail..." required></textarea>
+        </div>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+    <div class="notice">
+        <strong>Important:</strong> This is a demonstration grievance record system.
+        Complaints are not automatically sent to a government department.
+        Do not include passwords, Aadhaar numbers or other sensitive personal details.
+    </div>
+</section>
+
+   <section class="panel">
+    <h2>My Complaint History</h2>
+
+    <div id="complaintList">
+
+        {% for complaint in complaints %}
+
+        <div class="complaint-card">
+
+            <h3>{{ complaint.subject }}</h3>
+
+            <p class="reference">
+                Reference ID: CF-{{ "%08d"|format(complaint.id) }}
+            </p>
+
+            <p>Category: {{ complaint.category }}</p>
+
+            <p>Location: {{ complaint.location }}</p>
+
+            <p>Description: {{ complaint.description }}</p>
+
+            <span class="status">{{ complaint.status }}</span>
+
+            <p>Submitted: {{ complaint.created_at }}</p>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">No complaints submitted yet.</p>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+</main>
+
+</body>
+</html>

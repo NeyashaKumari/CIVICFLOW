@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheme Finder | CIVICFLOW</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172b4d;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            letter-spacing: 1px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            padding: 55px 7%;
+            background: linear-gradient(120deg, #e4efff, #f5f8ff);
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 14px;
+            color: #12345b;
+        }
+
+        .hero p {
+            color: #526780;
+            line-height: 1.7;
+        }
+
+        .search-area {
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+            max-width: 650px;
+        }
+
+        .search-area input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #cbd7e8;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .search-area button {
+            padding: 14px 24px;
+            background: #1765c1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 40px 7%;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading p {
+            color: #687b91;
+            margin-top: 8px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e1e9f3;
+            box-shadow: 0 5px 18px rgba(20, 50, 90, 0.05);
+        }
+
+        .category-card h3 {
+            margin-bottom: 10px;
+            color: #174b84;
+        }
+
+        .category-card p {
+            color: #64758b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .info-note {
+            margin-top: 30px;
+            padding: 18px;
+            background: #e8f1ff;
+            border-radius: 10px;
+            color: #345477;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .search-area {
+                flex-direction: column;
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+        }
+        /* Government Scheme Cards */
+
+.category-card {
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+}
+
+.category-card h3 {
+    margin-bottom: 12px;
+}
+
+.scheme-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.scheme-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.scheme-item h4 {
+    margin-bottom: 10px;
+    color: #1e3a8a;
+}
+
+.scheme-item p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.scheme-item a {
+    display: inline-block;
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.scheme-item a:hover {
+    text-decoration: underline;
+}
+
+
+/* Category-based Scheme Finder */
+
+.scheme-list {
+    display: none;
+}
+
+.category-card {
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+}
+
+.category-card.active {
+    cursor: default;
+}
+
+.category-card.active:hover {
+    transform: none;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h2>CIVICFLOW</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Government Scheme Finder</h1>
+
+    <p>
+        Discover government schemes, scholarships and welfare
+        programmes that may match your needs.
+    </p>
+
+    <div class="search-area">
+        <input type="text" id="schemeSearch"
+            placeholder="Search schemes by name or category...">
+
+        <button type="button" onclick="searchSchemes()">Search</button>
+    </div>
+</section>
+
+<section class="container">
+
+    <div class="section-heading">
+        <h2>Explore Scheme Categories</h2>
+        <p>Choose a category to explore relevant government programmes.</p>
+    </div>
+
+    <button type="button" id="backToCategories"
+    onclick="showAllCategories()" style="display: none;">
+    ← Back to Categories
+</button>
+
+    
+<div class="category-grid" id="categoryGrid">
+
+    <!-- EDUCATION -->
+    <div class="category-card">
+        <h3>🎓 Education & Scholarships</h3>
+        <p>Scholarships and educational assistance programmes.</p>
+
+        <div class="scheme-list">
+            <div class="scheme-item">
+                <h4>National Scholarship Portal (NSP)</h4>
+                <p>Benefits: Central and state scholarship opportunities for eligible students.</p>
+                <p>Eligibility: Depends on the particular scholarship, course and student category.</p>
+                <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+            </div>
+
+            <div class="scheme-item">
+                <h4>PM YASASVI</h4>
+                <p>Benefits: Educational support for eligible students from specified disadvantaged communities.</p>
+                <p>Eligibility: Depends on the applicable scholarship guidelines and student category.</p>
+                <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Check Scheme Details →</a>
+            </div>
+
+
+<div class="scheme-item">
+    <h4>PM-USP Central Sector Scholarship</h4>
+    <p>Benefits: Financial assistance for meritorious college and university students.</p>
+    <p>Eligibility: Students meeting the prescribed Class 12 merit and family income criteria.</p>
+    <a href="https://scholarships.gov.in/All-Scholarships" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>AICTE Swanath Scholarship</h4>
+    <p>Benefits: Financial support for eligible students pursuing technical degree courses.</p>
+    <p>Eligibility: Students belonging to specified eligible categories under AICTE guidelines.</p>
+    <a href="https://scholarships.gov.in/All-Scholarships" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>Ishan Uday Scholarship</h4>
+    <p>Benefits: Scholarship assistance for eligible students from North Eastern Region pursuing higher education.</p>
+    <p>Eligibility: Students meeting the region, income and course requirements.</p>
+    <a href="https://scholarships.gov.in/All-Scholarships" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+        </div>
+    </div>
+
+    <!-- WOMEN WELFARE -->
+    <div class="category-card">
+        <h3>👩 Women Welfare</h3>
+        <p>Programmes supporting women's welfare and development.</p>
+
+        <div class="scheme-list">
+            <div class="scheme-item">
+                <h4>Pradhan Mantri Ujjwala Yojana</h4>
+                <p>Benefits: LPG connection support for eligible women from poor households.</p>
+                <p>Eligibility: Eligible adult women from qualifying households, subject to scheme rules.</p>
+                <a href="https://www.pmuy.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+            </div>
+
+            <div class="scheme-item">
+                <h4>Sukanya Samriddhi Yojana</h4>
+                <p>Benefits: A savings scheme designed for a girl child's future.</p>
+                <p>Eligibility: Account can generally be opened for a girl child below 10 years by a guardian.</p>
+                <a href="https://www.indiapost.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+            </div>
+
+
+<div class="scheme-item">
+    <h4>Pradhan Mantri Matru Vandana Yojana (PMMVY)</h4>
+    <p>Benefits: Maternity benefit support for eligible pregnant and lactating women.</p>
+    <p>Eligibility: Women meeting the applicable maternity benefit and scheme conditions.</p>
+    <a href="https://pmmvy.wcd.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>Beti Bachao Beti Padhao</h4>
+    <p>Benefits: Promotes the protection, education and empowerment of girl children.</p>
+    <p>Eligibility: A government awareness and community programme; it is not a direct cash scholarship.</p>
+    <a href="https://wcd.gov.in/public/women/mission-shakti" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>One Stop Centre (Sakhi)</h4>
+    <p>Benefits: Medical, legal, police, counselling and temporary shelter support for women affected by violence.</p>
+    <p>Eligibility: Women affected by violence or in distress can seek assistance.</p>
+    <a href="https://missionshakti.wcd.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+        </div>
+    </div>
+
+    <!-- AGRICULTURE -->
+    <div class="category-card">
+        <h3>🌾 Agriculture</h3>
+        <p>Government support programmes for farmers.</p>
+
+        <div class="scheme-list">
+            <div class="scheme-item">
+                <h4>PM-KISAN</h4>
+                <p>Benefits: Income support of ₹6,000 per year in three instalments to eligible farmer families.</p>
+                <p>Eligibility: Eligible landholding farmer families, subject to exclusion rules.</p>
+                <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+            </div>
+
+            <div class="scheme-item">
+                <h4>Pradhan Mantri Fasal Bima Yojana</h4>
+                <p>Benefits: Crop insurance protection against specified crop losses.</p>
+                <p>Eligibility: Farmers growing notified crops in notified areas, subject to scheme rules.</p>
+                <a href="https://pmfby.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+            </div>
+
+
+<div class="scheme-item">
+    <h4>Pradhan Mantri Kisan Maan Dhan Yojana</h4>
+    <p>Benefits: Eligible small and marginal farmers can receive a minimum assured monthly pension of ₹3,000 after attaining 60 years of age.</p>
+    <p>Eligibility: Small and marginal farmers aged 18–40 years with cultivable land up to 2 hectares, subject to scheme rules.</p>
+    <a href="https://maandhan.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>Soil Health Card Scheme</h4>
+    <p>Benefits: Provides information about soil nutrients and recommendations for appropriate fertiliser use.</p>
+    <p>Eligibility: Farmers can access soil testing services through the scheme.</p>
+    <a href="https://soilhealth.dac.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>Agriculture Infrastructure Fund (AIF)</h4>
+    <p>Benefits: Financing support for eligible agricultural infrastructure projects.</p>
+    <p>Eligibility: Farmers, FPOs, cooperatives, agri-entrepreneurs and other eligible entities under scheme guidelines.</p>
+    <a href="https://agriinfra.dac.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+        </div>
+    </div>
+
+    <!-- HEALTH -->
+    <div class="category-card">
+        <h3>🏥 Health & Medical</h3>
+        <p>Health assistance and medical welfare programmes.</p>
+
+        <div class="scheme-list">
+            <div class="scheme-item">
+                <h4>Ayushman Bharat PM-JAY</h4>
+                <p>Benefits: Cashless hospital treatment coverage at empanelled hospitals for eligible families.</p>
+                <p>Eligibility: Based on the scheme's beneficiary identification rules.</p>
+                <a href="https://pmjay.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+            </div>
+
+            <div class="scheme-item">
+                <h4>Janani Suraksha Yojana</h4>
+                <p>Benefits: Promotes institutional delivery through eligible maternity assistance.</p>
+                <p>Eligibility: Pregnant women meeting the applicable state and scheme criteria.</p>
+                <a href="https://nhm.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+            </div>
+
+
+<div class="scheme-item">
+    <h4>Pradhan Mantri Surakshit Matritva Abhiyan</h4>
+    <p>Benefits: Free, assured antenatal check-ups for pregnant women on designated days.</p>
+    <p>Eligibility: Pregnant women can access services at participating public health facilities.</p>
+    <a href="https://pmsma.mohfw.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>Rashtriya Bal Swasthya Karyakram (RBSK)</h4>
+    <p>Benefits: Early screening and support for selected health conditions in children.</p>
+    <p>Eligibility: Children from birth to 18 years under programme guidelines.</p>
+    <a href="https://nhm.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>National Health Mission (NHM)</h4>
+    <p>Benefits: Supports accessible and affordable public healthcare services.</p>
+    <p>Eligibility: Public health services are provided according to the relevant programme and facility guidelines.</p>
+    <a href="https://nhm.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+        </div>
+    </div>
+
+    <!-- EMPLOYMENT -->
+    <div class="category-card">
+        <h3>💼 Employment</h3>
+        <p>Employment, training and skill development programmes.</p>
+
+        <div class="scheme-list">
+            <div class="scheme-item">
+                <h4>National Career Service</h4>
+                <p>Benefits: Job search, career guidance and employment-related services.</p>
+                <p>Eligibility: Job seekers can register and explore suitable opportunities.</p>
+                <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+            </div>
+
+            <div class="scheme-item">
+                <h4>Pradhan Mantri Kaushal Vikas Yojana</h4>
+                <p>Benefits: Skill training and certification opportunities under applicable programmes.</p>
+                <p>Eligibility: Depends on the training course and current programme guidelines.</p>
+                <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Check Scheme Details →</a>
+            </div>
+
+
+<div class="scheme-item">
+    <h4>Deen Dayal Upadhyaya Grameen Kaushalya Yojana</h4>
+    <p>Benefits: Skill training and placement support for eligible rural youth.</p>
+    <p>Eligibility: Rural poor youth, generally aged 15–35 years, with applicable relaxations for specified groups.</p>
+    <a href="https://ddugky.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>Prime Minister's Employment Generation Programme (PMEGP)</h4>
+    <p>Benefits: Credit-linked subsidy support for setting up eligible micro-enterprises.</p>
+    <p>Eligibility: Individuals aged 18 years and above and other eligible applicants under scheme rules.</p>
+    <a href="https://www.kviconline.gov.in/pmegpeportal/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>National Apprenticeship Promotion Scheme</h4>
+    <p>Benefits: Promotes apprenticeship training and practical workplace learning.</p>
+    <p>Eligibility: Candidates meeting the relevant apprenticeship and employer requirements.</p>
+    <a href="https://www.apprenticeshipindia.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+        </div>
+    </div>
+
+    <!-- HOUSING -->
+    <div class="category-card">
+        <h3>🏠 Housing & Basic Needs</h3>
+        <p>Housing and essential welfare assistance programmes.</p>
+
+        <div class="scheme-list">
+            <div class="scheme-item">
+                <h4>PMAY - Gramin</h4>
+                <p>Benefits: Financial assistance to eligible rural households for pucca housing.</p>
+                <p>Eligibility: Eligible houseless or inadequately housed rural families under scheme rules.</p>
+                <a href="https://pmayg.nic.in/" target="_blank" rel="noopener">Official Website →</a>
+            </div>
+
+            <div class="scheme-item">
+                <h4>PMAY - Urban</h4>
+                <p>Benefits: Housing assistance through applicable urban housing components.</p>
+                <p>Eligibility: Depends on household income, housing status and current scheme guidelines.</p>
+                <a href="https://pmay-urban.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+            </div>
+
+
+<div class="scheme-item">
+    <h4>Jal Jeevan Mission</h4>
+    <p>Benefits: Supports rural household tap water connections and safe drinking water supply.</p>
+    <p>Eligibility: Rural households covered under the mission and local implementation plans.</p>
+    <a href="https://jaljeevanmission.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>Swachh Bharat Mission - Gramin</h4>
+    <p>Benefits: Supports rural sanitation, cleanliness and waste management.</p>
+    <p>Eligibility: Rural communities and eligible households under programme guidelines.</p>
+    <a href="https://swachhbharatmission.ddws.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+<div class="scheme-item">
+    <h4>Pradhan Mantri Garib Kalyan Anna Yojana</h4>
+    <p>Benefits: Provides free food grains to eligible ration card beneficiaries under applicable provisions.</p>
+    <p>Eligibility: Eligible National Food Security Act beneficiaries.</p>
+    <a href="https://nfsa.gov.in/" target="_blank" rel="noopener">Official Website →</a>
+</div>
+
+        </div>
+    </div>
+
+</div>
+
+
+    <div class="info-note">
+        <strong>Important:</strong> This page currently provides a
+        category-based demonstration interface. Scheme information,
+        eligibility and application details must be verified through
+        official government portals.
+    </div>
+
+</section>
+
+
+
+
+<
+<script>
+    // Open selected category
+    document.querySelectorAll(".category-card").forEach(category => {
+        category.addEventListener("click", function(event) {
+
+            if (event.target.closest("a")) {
+                return;
+            }
+
+            openCategory(this);
+        });
+    });
+
+    function openCategory(selectedCategory) {
+        document.querySelectorAll(".category-card").forEach(category => {
+            category.style.display =
+                category === selectedCategory ? "block" : "none";
+
+            category.classList.remove("active");
+
+            category.querySelector(".scheme-list").style.display = "none";
+        });
+
+        selectedCategory.classList.add("active");
+        selectedCategory.querySelector(".scheme-list").style.display = "grid";
+
+        document.getElementById("backToCategories").style.display = "inline-block";
+    }
+
+    // Back to all categories
+    function showAllCategories() {
+        document.querySelectorAll(".category-card").forEach(category => {
+            category.style.display = "block";
+            category.classList.remove("active");
+
+            category.querySelector(".scheme-list").style.display = "none";
+
+            category.querySelectorAll(".scheme-item").forEach(scheme => {
+                scheme.style.display = "block";
+            });
+        });
+
+        document.getElementById("backToCategories").style.display = "none";
+        document.getElementById("schemeSearch").value = "";
+    }
+
+    // Search schemes
+    function searchSchemes() {
+        const input = document.getElementById("schemeSearch");
+        const query = input.value.toLowerCase().replace(/[\s-]+/g, "");
+
+        const categories = document.querySelectorAll(".category-card");
+
+        if (query === "") {
+            showAllCategories();
+            return;
+        }
+
+        document.getElementById("backToCategories").style.display = "inline-block";
+
+        categories.forEach(category => {
+            const schemes = category.querySelectorAll(".scheme-item");
+            const heading = category.querySelector("h3");
+
+            const categoryText = heading.innerText.toLowerCase().replace(/[\s-]+/g, "");
+            const categoryMatches = categoryText.includes(query);
+
+            let matchingSchemes = 0;
+
+            schemes.forEach(scheme => {
+                const content = scheme.innerText.toLowerCase().replace(/[\s-]+/g, "");
+                const matches = content.includes(query);
+
+                if (categoryMatches || matches) {
+                    scheme.style.display = "block";
+                    matchingSchemes++;
+                } else {
+                    scheme.style.display = "none";
+                }
+            });
+
+            if (categoryMatches || matchingSchemes > 0) {
+                category.style.display = "block";
+                category.classList.add("active");
+                category.querySelector(".scheme-list").style.display = "grid";
+            } else {
+                category.style.display = "none";
+                category.classList.remove("active");
+                category.querySelector(".scheme-list").style.display = "none";
+            }
+        });
+    }
+</script>
+
+
+</body>
+</html>

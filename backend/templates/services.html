@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Service Directory | CIVICFLOW</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1b2940;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            padding: 55px 7%;
+            background: linear-gradient(120deg, #173d70, #2877c7);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #e4edfa;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .container {
+            padding: 35px 7%;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            border: 1px solid #e4eaf2;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #d7e0ec;
+            border-radius: 7px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        button {
+            background: #1767b5;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #104d8b;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            border: 1px solid #e4eaf2;
+            box-shadow: 0 5px 18px rgba(20, 50, 90, 0.04);
+            transition: 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 24px rgba(20, 50, 90, 0.09);
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: #173d70;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #65748a;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 65px;
+        }
+
+        .service-card a {
+            display: inline-block;
+            margin-top: 17px;
+            color: #1767b5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .notice {
+            background: #fff8e7;
+            border-left: 4px solid #e5a52d;
+            padding: 16px;
+            margin-top: 30px;
+            border-radius: 5px;
+            color: #74551b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        #noResults {
+            display: none;
+            color: #75849a;
+            padding: 20px;
+            text-align: center;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CIVICFLOW</h2>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Government Service Directory</h1>
+    <p>
+        Explore commonly used government services and find official
+        websites where you can access service information and applications.
+    </p>
+</section>
+
+<main class="container">
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search services, e.g. Aadhaar, PAN, Passport..."
+            oninput="searchServices()"
+        >
+        <button onclick="searchServices()">Search</button>
+    </div>
+
+    <h2 class="section-title">Explore Government Services</h2>
+
+    <div class="service-grid" id="serviceGrid">
+
+        <article class="service-card">
+            <div class="service-icon">🪪</div>
+            <h3>Aadhaar Services</h3>
+            <p>Explore Aadhaar enrolment, updates and related information.</p>
+            <a href="https://uidai.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">💳</div>
+            <h3>PAN Card Services</h3>
+            <p>Find PAN application, correction and related tax identity services.</p>
+            <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">🗳️</div>
+            <h3>Voter ID Services</h3>
+            <p>Explore voter registration and electoral services.</p>
+            <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">✈️</div>
+            <h3>Passport Services</h3>
+            <p>Find passport application, renewal and appointment information.</p>
+            <a href="https://www.passportindia.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">🚗</div>
+            <h3>Driving Licence</h3>
+            <p>Explore driving licence and vehicle-related services.</p>
+            <a href="https://parivahan.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">🏠</div>
+            <h3>Ration Card Services</h3>
+            <p>Find information about ration cards and food distribution services.</p>
+            <a href="https://nfsa.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">🎓</div>
+            <h3>Scholarship Services</h3>
+            <p>Explore scholarship schemes and student application information.</p>
+            <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal →</a>
+        </article>
+
+        <article class="service-card">
+            <div class="service-icon">📜</div>
+            <h3>Birth & Death Certificate</h3>
+            <p>Find information about civil registration and certificates.</p>
+            <a href="https://crsorgi.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal →</a>
+        </article>
+
+    </div>
+
+    <p id="noResults">No matching services found.</p>
+
+    <div class="notice">
+        <strong>Important:</strong> CIVICFLOW is an independent citizen
+        assistance platform, not a government website. Service rules,
+        availability and application procedures may vary. Always verify
+        information on the relevant official portal.
+    </div>
+
+</main>
+
+<script>
+    function searchServices() {
+        const query = document.getElementById("searchInput")
+            .value.toLowerCase().trim();
+
+        const cards = document.querySelectorAll(".service-card");
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const content = card.innerText.toLowerCase();
+
+            if (content.includes(query)) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+</script>
+
+</body>
+</html>

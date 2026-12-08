@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Citizen Assistant | CIVICFLOW</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172b4d;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #102b52;
+            color: white;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 42px;
+        }
+
+        .brand span {
+            color: #80baff;
+        }
+
+        .menu-title {
+            color: #9bb0cc;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 25px 10px 12px;
+        }
+
+        .menu a {
+            display: block;
+            color: #d8e5f7;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #244b7c;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: 55px;
+            padding: 15px;
+            background: #1b3b65;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #c6d8f0;
+            line-height: 1.7;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: white;
+            padding: 19px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8edf5;
+        }
+
+        .topbar h3 {
+            font-size: 17px;
+        }
+
+        .topbar a {
+            color: #2456a6;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .content {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #173b70, #2866ae);
+            border-radius: 18px;
+            padding: 32px;
+            color: white;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #d6e6fa;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .welcome .tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 16px;
+        }
+
+        /* SERVICE CARDS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 28px 0 16px;
+            gap: 10px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+        }
+
+        .section-heading p {
+            font-size: 12px;
+            color: #7b8ba3;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 21px;
+            border: 1px solid #e8edf5;
+            border-radius: 14px;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: #9bbde8;
+            box-shadow: 0 10px 25px rgba(25,65,120,0.08);
+        }
+
+        .service-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 11px;
+            background: #edf4ff;
+            color: #2456a6;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            margin-bottom: 14px;
+        }
+
+        .service-card h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .service-card p {
+            color: #7b8ba3;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* CHAT */
+
+        .chat-panel {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 30px;
+            box-shadow: 0 5px 22px rgba(20,50,90,0.04);
+        }
+
+        .chat-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #edf0f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bot-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bot-icon {
+            width: 43px;
+            height: 43px;
+            background: #eaf2ff;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .bot-info h3 {
+            font-size: 15px;
+        }
+
+        .bot-info p {
+            font-size: 11px;
+            color: #1b9b69;
+            margin-top: 4px;
+        }
+
+        .chat-header button {
+            border: 1px solid #dce5f1;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #2456a6;
+        }
+
+        .chat-messages {
+            padding: 22px;
+            height: 300px;
+            overflow-y: auto;
+            background: #fbfcff;
+        }
+
+        .message {
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            max-width: 85%;
+            line-height: 1.6;
+            font-size: 13px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .bot-message {
+            background: #edf3ff;
+            color: #24466f;
+            border-top-left-radius: 3px;
+        }
+
+        .user-message {
+            background: #2456a6;
+            color: white;
+            margin-left: auto;
+            border-top-right-radius: 3px;
+        }
+
+        .chat-input-area {
+            padding: 18px 22px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #dce5f1;
+            border-radius: 9px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .chat-input input:focus {
+            border-color: #528bd2;
+        }
+
+        .chat-input button {
+            border: none;
+            border-radius: 9px;
+            padding: 0 20px;
+            background: #2456a6;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .chat-input button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .chat-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 13px;
+            gap: 10px;
+        }
+
+        .chat-tools select {
+            border: 1px solid #dce5f1;
+            border-radius: 7px;
+            padding: 7px;
+            background: white;
+            color: #52647d;
+        }
+
+        .chat-tools button {
+            border: 1px solid #dce5f1;
+            background: white;
+            border-radius: 7px;
+            padding: 7px 11px;
+            cursor: pointer;
+            color: #2456a6;
+        }
+
+        .notice {
+            text-align: center;
+            font-size: 11px;
+            color: #93a0b2;
+            margin-top: 16px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #91a0b3;
+            font-size: 11px;
+        }
+
+        @media(max-width: 900px) {
+            .services {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                display: none;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .topbar {
+                padding: 17px;
+            }
+
+            .welcome {
+                padding: 23px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-input button {
+                padding: 0 13px;
+            }
+
+            .chat-header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">CIVIC<span>FLOW</span></div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="menu">
+            <a href="/dashboard">⌂ &nbsp; Dashboard</a>
+            <a href="#services" class="active">✦ &nbsp; AI Assistant</a>
+            <a href="#chat">▣ &nbsp; Ask a Question</a>
+        </nav>
+
+        <div class="menu-title">ASSISTANT TOOLS</div>
+
+        <nav class="menu">
+            <a href="#scheme">♧ &nbsp; Scheme Finder</a>
+            <a href="#documents">▤ &nbsp; Document Help</a>
+            <a href="#eligibility">✓ &nbsp; Eligibility Check</a>
+            <a href="#voice">◉ &nbsp; Voice Support</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <strong>CIVICFLOW AI</strong>
+            <p>Your digital guide for citizen services.</p>
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+            <h3>AI Citizen Assistant</h3>
+            <a href="/dashboard">← Back to Dashboard</a>
+        </header>
+
+
+        <div class="content">
+
+            <section class="welcome">
+                <span class="tag">✦ SMART CITIZEN SUPPORT</span>
+                <h1>Your Digital Citizen Assistant</h1>
+                <p>
+                    Get guidance about government schemes, documents,
+                    applications and citizen services — all in one place.
+                </p>
+            </section>
+
+
+            <div class="section-heading" id="services">
+                <div>
+                    <h2>Explore Assistant Services</h2>
+                    <p>Choose a service to get started</p>
+                </div>
+            </div>
+
+
+            <section class="services">
+
+                <div class="service-card" id="scheme"
+                     onclick="askTopic('Tell me about government schemes.')">
+                    <div class="service-icon">🏛️</div>
+                    <h3>Government Scheme Finder</h3>
+                    <p>Find information and guidance about government schemes.</p>
+                </div>
+
+                <div class="service-card" id="documents"
+                     onclick="askTopic('Which documents are required for government certificates?')">
+                    <div class="service-icon">📄</div>
+                    <h3>Smart Document Assistant</h3>
+                    <p>Understand documents required for different services.</p>
+                </div>
+
+                <div class="service-card" id="eligibility"
+                     onclick="askTopic('How can I check my eligibility for a government scheme?')">
+                    <div class="service-icon">✓</div>
+                    <h3>AI Eligibility Checker</h3>
+                    <p>Get guidance about scheme eligibility requirements.</p>
+                </div>
+
+                <div class="service-card"
+                     onclick="askTopic('Please guide me through a government application process.')">
+                    <div class="service-icon">📋</div>
+                    <h3>Application Guidance</h3>
+                    <p>Understand the steps involved in applying for services.</p>
+                </div>
+
+                <div class="service-card"
+                     onclick="askTopic('How can I find a government service near me?')">
+                    <div class="service-icon">🌐</div>
+                    <h3>Government Services</h3>
+                    <p>Get information about available citizen services.</p>
+                </div>
+
+                <div class="service-card" id="voice"
+                     onclick="startVoice()">
+                    <div class="service-icon">🎙️</div>
+                    <h3>Multilingual Voice Support</h3>
+                    <p>Use your voice to enter a question in supported languages.</p>
+                </div>
+
+            </section>
+
+
+            <section class="chat-panel" id="chat">
+
+                <div class="chat-header">
+
+                    <div class="bot-info">
+                        <div class="bot-icon">🤖</div>
+                        <div>
+                            <h3>CIVICFLOW AI Assistant</h3>
+                            <p>● Assistant available</p>
+                        </div>
+                    </div>
+
+                    <button onclick="clearChat()">New Chat +</button>
+
+                </div>
+
+
+                <div class="chat-messages" id="chatMessages">
+
+                    <div class="message bot-message">
+                        <strong>Welcome to CIVICFLOW! 👋</strong>
+                        <br>
+                        I am your Citizen Assistant. Ask me about government
+                        schemes, documents, eligibility or applications.
+                    </div>
+
+                </div>
+
+
+                <div class="chat-input-area">
+
+                    <div class="chat-input">
+                        <input
+                            type="text"
+                            id="userQuestion"
+                            placeholder="Ask anything about citizen services..."
+                        >
+
+                        <button id="sendButton" onclick="sendQuestion()">
+                            Send ➤
+                        </button>
+                    </div>
+
+
+                    <div class="chat-tools">
+
+                        <select id="languageSelect">
+                            <option value="en-IN">English</option>
+                            <option value="hi-IN">हिन्दी</option>
+                        </select>
+
+                        <button onclick="startVoice()">
+                            🎙 Voice Input
+                        </button>
+
+                    </div>
+
+                    <p class="notice">
+                        Information is for guidance only. Verify important
+                        details through official government sources.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <div class="footer">
+                © 2026 CIVICFLOW | One Platform. Every Citizen.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    const questionInput = document.getElementById("userQuestion");
+    const sendButton = document.getElementById("sendButton");
+    const chatMessages = document.getElementById("chatMessages");
+
+    function addMessage(sender, message, type) {
+
+        const messageDiv = document.createElement("div");
+
+        messageDiv.className = "message " + type;
+
+        const heading = document.createElement("strong");
+        heading.textContent = sender;
+
+        const paragraph = document.createElement("div");
+        paragraph.textContent = message;
+
+        messageDiv.appendChild(heading);
+        messageDiv.appendChild(document.createElement("br"));
+        messageDiv.appendChild(paragraph);
+
+        chatMessages.appendChild(messageDiv);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+
+    function askTopic(question) {
+
+        questionInput.value = question;
+
+        document.getElementById("chat").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        questionInput.focus();
+    }
+
+
+    async function sendQuestion() {
+
+        const question = questionInput.value.trim();
+
+        if (!question) {
+            alert("Please type your question first!");
+            return;
+        }
+
+        addMessage("You", question, "user-message");
+
+        questionInput.value = "";
+
+        sendButton.disabled = true;
+        sendButton.textContent = "Wait...";
+
+        try {
+
+            const response = await fetch("/assistant/chat", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    question: question
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.reply || "Something went wrong.");
+            }
+
+            addMessage(
+                "CIVICFLOW AI Assistant",
+                data.reply,
+                "bot-message"
+            );
+
+        }
+
+        catch (error) {
+
+            addMessage(
+                "Connection Error",
+                error.message || "Unable to connect. Please try again.",
+                "bot-message"
+            );
+
+        }
+
+        finally {
+            sendButton.disabled = false;
+            sendButton.textContent = "Send ➤";
+            questionInput.focus();
+        }
+
+    }
+
+
+    function clearChat() {
+
+        chatMessages.innerHTML = "";
+
+        addMessage(
+            "CIVICFLOW AI Assistant",
+            "Hello! 👋 How can I help you today?",
+            "bot-message"
+        );
+
+    }
+
+
+    questionInput.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            sendQuestion();
+        }
+
+    });
+
+
+    function startVoice() {
+
+        const SpeechRecognition =
+            window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
+
+        if (!SpeechRecognition) {
+            alert("Voice input is not supported in this browser. Please use Chrome.");
+            return;
+        }
+
+        const recognition = new SpeechRecognition();
+
+        recognition.lang =
+            document.getElementById("languageSelect").value;
+
+        recognition.interimResults = false;
+
+        recognition.onresult = function(event) {
+
+            questionInput.value =
+                event.results[0][0].transcript;
+
+            questionInput.focus();
+
+        };
+
+        recognition.onerror = function() {
+            alert("Voice input could not be started. Please try again.");
+        };
+
+        recognition.start();
+
+    }
+
+</script>
+
+</body>
+</html>

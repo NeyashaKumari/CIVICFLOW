@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIVICFLOW | Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #101d38;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 { letter-spacing: 1px; }
+        header span { color: #65b5ff; }
+
+        .container { padding: 40px 5%; }
+        .welcome { margin-bottom: 30px; }
+        .welcome h1 { font-size: 28px; margin-bottom: 8px; }
+        .welcome p { color: #64748b; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px #00000008;
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h1 {
+            font-size: 34px;
+            color: #1765c1;
+        }
+
+        .users-section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            overflow-x: auto;
+            box-shadow: 0 4px 18px #00000008;
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .section-top h2 { margin: 0; }
+
+        .search-box {
+            width: 300px;
+            max-width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dbe3ef;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box:focus { border-color: #1765c1; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px;
+            border-bottom: 1px solid #e8edf5;
+        }
+
+        th {
+            background: #f4f7fc;
+            color: #475569;
+        }
+
+        .admin-tag, .citizen-tag {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .admin-tag {
+            background: #e0edff;
+            color: #1457a6;
+        }
+
+        .citizen-tag {
+            background: #e8f7ed;
+            color: #187443;
+        }
+
+        .home-link {
+            color: white;
+            text-decoration: none;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .delete-btn:hover { background: #fecaca; }
+
+        .protected-text {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            .container { padding: 25px 4%; }
+            header { padding: 18px 4%; }
+        }
+        /* Admin Control Center */
+
+.admin-quick-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.admin-link {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.admin-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+    border-color: #2563eb;
+}
+
+.admin-link span {
+    font-size: 28px;
+}
+
+.admin-link strong {
+    color: #1e293b;
+    font-size: 15px;
+}
+
+.admin-link small {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+@media(max-width: 900px) {
+    .admin-quick-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .admin-quick-links {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h2>CIVIC<span>FLOW</span> | ADMIN</h2>
+    <a href="{{ url_for('home') }}" class="home-link">Home →</a>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+    <h1>Welcome to CIVICFLOW Admin Panel</h1>
+    <p>Control, manage and monitor your entire CIVICFLOW platform from one place.</p>
+
+    <div class="admin-quick-links">
+        <a href="#users-section" class="admin-link">
+        
+            <span>👥</span>
+            <strong>User Management</strong>
+            <small>View and manage registered citizens</small>
+        </a>
+
+        <a href="{{ url_for('admin_grievances') }}" class="admin-link">
+            <span>📋</span>
+            <strong>Grievance Management</strong>
+            <small>Manage and resolve citizen complaints</small>
+        </a>
+
+        <a href="#analytics" class="admin-link">
+            <span>📊</span>
+            <strong>Complaint Analytics</strong>
+            <small>Monitor complaint statistics and reports</small>
+        </a>
+
+        <a href="#recent-grievances" class="admin-link">
+    <span>🔔</span>
+    <strong>Recent Grievances</strong>
+    <small>View the latest citizen complaints</small>
+</a>
+
+<a href="#admin-notifications" class="admin-link">
+    <span>📢</span>
+    <strong>Admin Notifications</strong>
+    <small>View new registrations and grievance alerts</small>
+</a>
+
+    </div>
+</section>
+    <section class="stats-grid">
+
+    <div class="stat-card">
+        <h3>Total Grievances</h3>
+        <h2>{{ total_grievances }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending Complaints</h3>
+        <h2>{{ pending_grievances }}</h2>
+    </div><a href="#recent-grievances" class="admin-link">
+            <span>🔔</span>
+            <strong>Recent Grievances</strong>
+            <small>View the latest citizen complaints</small>
+        </a>
+
+    <div class="stat-card">
+        <h3>In Progress</h3>
+        <h2>{{ progress_grievances }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Resolved Complaints</h3>
+        <h2>{{ resolved_grievances }}</h2>
+    </div>
+
+    <div class="stat-card">
+    <h3>Resolution Rate</h3>
+    <h2>{{ resolution_percentage }}%</h2>
+</div>
+
+</section>
+
+<section class="analytics-section" id="analytics">
+
+    <h2>Complaint Analytics</h2>
+    <p>Overview of complaint status across CIVICFLOW.</p>
+
+    <div class="chart-container">
+        <canvas id="grievanceChart"></canvas>
+    </div>
+
+</section>
+
+<section class="users-section recent-grievances" id="recent-grievances">
+    <div class="section-top">
+        <h2>Recent Grievances</h2>
+        <a href="{{ url_for('admin_grievances') }}" class="home-link" style="color:#1765c1;">
+            View All →
+        </a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Reference ID</th>
+                <th>Citizen Name</th>
+                <th>Subject</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for complaint in recent_grievances %}
+            <tr>
+                <td>CF-{{ "%08d"|format(complaint.id) }}</td>
+                <td>{{ complaint.full_name }}</td>
+                <td>{{ complaint.subject }}</td>
+                <td>{{ complaint.category }}</td>
+                <td>{{ complaint.status }}</td>
+                <td>{{ complaint.created_at }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="empty-message">
+                    No grievances submitted yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</section>
+
+
+<!-- ADMIN NOTIFICATIONS START -->
+<section class="users-section" id="admin-notifications">
+
+    
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:15px; margin:20px 0;">
+
+    <div class="stat-card">
+        <h3>📬 Total Notifications</h3>
+        <p style="font-size:28px; font-weight:bold;">
+            {{ total_notifications }}
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <h3>🔵 Unread Notifications</h3>
+        <p style="font-size:28px; font-weight:bold; color:#2563eb;">
+            {{ unread_notifications }}
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <h3>✅ Read Notifications</h3>
+        <p style="font-size:28px; font-weight:bold; color:#16a34a;">
+            {{ read_notifications }}
+        </p>
+    </div>
+
+</div>
+
+
+    <h2>🔔 Admin Notifications Center</h2>
+    <p>Latest activities and alerts from CIVICFLOW.</p>
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+        <div class="stat-card" style="margin-top:15px;">
+
+            <h3>{{ notification.title }}</h3>
+
+            <p>{{ notification.message }}</p>
+
+            <small>
+                Type: {{ notification.notification_type }}
+                |
+                Date: {{ notification.created_at }}
+            </small>
+
+            {% if notification.is_read == 0 %}
+
+                <span style="color:#2563eb; font-weight:bold;">
+                    • NEW
+                </span>
+
+                <form method="POST" action="{{ url_for('mark_notification_read', notification_id=notification.id) }}" style="margin-top:12px;">
+                    <button type="submit" style="padding:9px 16px; border:0; border-radius:8px; background:#2563eb; color:white; cursor:pointer;">
+                        Mark as Read
+                    </button>
+                </form>
+
+                <
+
+            {% else %}
+
+                <span style="color:#64748b;">
+                    • Read
+                </span>
+
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('delete_notification', notification_id=notification.id) }}" style="margin-top:10px;" onsubmit="return confirm('Are you sure you want to delete this notification?');">
+                <button type="submit" style="padding:9px 16px; border:0; border-radius:8px; background:#dc2626; color:white; cursor:pointer;">
+                    🗑 Delete Notification
+                </button>
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="stat-card" style="margin-top:15px;">
+            <h3>No Notifications Yet</h3>
+            <p>New registrations and grievances will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+<!-- ADMIN NOTIFICATIONS END -->
+
+
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Total Registered Users</h3>
+            <h1>{{ total_users }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Platform Status</h3>
+            <h1 style="font-size:24px;">Active</h1>
+        </div>
+    </section>
+
+<section class="users-section" id="users-section">
+    <div class="section-top">
+        <h2>Registered Citizens</h2>
+
+        <input
+            type="text"
+            id="userSearch"
+            class="search-box"
+            placeholder="Search by name or email..."
+            onkeyup="searchUsers()"
+        >
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('bulk_delete_users') }}"
+          onsubmit="return confirm('Are you sure you want to delete selected users?');">
+
+        <div style="margin-bottom:20px; display:flex; gap:15px; align-items:center; flex-wrap:wrap;">
+
+            <label>
+                <input type="checkbox" id="selectAll" onclick="toggleAll(this)">
+                Select All
+            </label>
+
+            <button type="submit" class="delete-btn">
+                Delete Selected
+            </button>
+
+        </div>
+        
+        <table id="usersTable">
+            <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>User ID</th>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                    <th>Account Type</th>
+                    <th>Registration Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>
+                        {% if user.email.lower() != "singhneyasha66@gmail.com" %}
+                        <input type="checkbox" name="user_ids"
+                               value="{{ user.id }}" class="user-checkbox">
+                        {% else %}
+                        🔒
+                        {% endif %}
+                    </td>
+
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.full_name }}</td>
+                    <td>{{ user.email }}</td>
+
+                    <td>
+                        {% if user.email.lower() == "singhneyasha66@gmail.com" %}
+                            <span class="admin-tag">ADMIN</span>
+                        {% else %}
+                            <span class="citizen-tag">CITIZEN</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ user.created_at }}</td>
+
+                    <td>
+                        {% if user.email.lower() == "singhneyasha66@gmail.com" %}
+                            <span class="protected-text">Protected Admin</span>
+                        {% else %}
+                            <button type="submit"
+                                    class="delete-btn"
+                                    formaction="{{ url_for('delete_user', user_id=user.id) }}"
+                                    formmethod="POST"
+                                    formnovalidate
+                                    onclick="return confirm('Delete this user permanently?');">
+                                Delete
+                            </button>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">No registered users found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </form>
+
+    <p id="noResults" class="empty-message" style="display:none;">
+        No matching users found.
+    </p>
+
+</section>
+
+
+</main>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Search Users
+    function searchUsers() {
+        const input = document.getElementById("userSearch");
+        const rows = document.querySelectorAll("#usersTable tbody tr");
+        const noResults = document.getElementById("noResults");
+
+        if (!input) return;
+
+        const searchText = input.value.toLowerCase();
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+            const match = row.innerText.toLowerCase().includes(searchText);
+            row.style.display = match ? "" : "none";
+
+            if (match) visibleCount++;
+        });
+
+        if (noResults) {
+            noResults.style.display = visibleCount === 0 ? "block" : "none";
+        }
+    }
+
+    const searchInput = document.getElementById("userSearch");
+
+    if (searchInput) {
+        searchInput.addEventListener("input", searchUsers);
+    }
+
+    // Select All Users
+    const selectAll = document.getElementById("selectAll");
+
+    function updateSelectAll() {
+        if (!selectAll) return;
+
+        const visibleCheckboxes = Array.from(
+            document.querySelectorAll(".user-checkbox")
+        ).filter(function (checkbox) {
+            return checkbox.closest("tr").style.display !== "none";
+        });
+
+        selectAll.checked =
+            visibleCheckboxes.length > 0 &&
+            visibleCheckboxes.every(function (checkbox) {
+                return checkbox.checked;
+            });
+    }
+
+    if (selectAll) {
+        selectAll.addEventListener("change", function () {
+            document.querySelectorAll(".user-checkbox").forEach(function (checkbox) {
+                const row = checkbox.closest("tr");
+
+                if (row && row.style.display !== "none") {
+                    checkbox.checked = selectAll.checked;
+                }
+            });
+        });
+    }
+
+    document.querySelectorAll(".user-checkbox").forEach(function (checkbox) {
+        checkbox.addEventListener("change", updateSelectAll);
+    });
+
+    // Complaint Analytics Chart
+    const chartCanvas = document.getElementById("grievanceChart");
+
+    if (chartCanvas && typeof Chart !== "undefined") {
+        new Chart(chartCanvas, {
+            type: "doughnut",
+
+            data: {
+                labels: ["Pending", "In Progress", "Resolved"],
+                datasets: [{
+                    data: [
+                        Number("{{ pending_grievances }}"),
+                        Number("{{ progress_grievances }}"),
+                        Number("{{ resolved_grievances }}")
+                    ],
+                    backgroundColor: [
+                        "#f59e0b",
+                        "#3b82f6",
+                        "#10b981"
+                    ],
+                    borderWidth: 0
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                }
+            }
+        });
+    }
+
+});
+</script>
+</body>
+</html>
